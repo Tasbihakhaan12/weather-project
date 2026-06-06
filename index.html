@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tabii Weather</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Nunito:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- CUSTOM ALERT POPUP -->
+    <div id="alert-overlay" class="alert-overlay hidden">
+        <div class="alert-box">
+            <div class="alert-emoji">🚫🌍</div>
+            <div class="alert-title">Tasbiha Zaman's Order!</div>
+            <div class="alert-message">
+                ❌ Sorry! This app only shows weather for<br>
+                <strong>🇵🇰 Pakistan</strong> and <strong>🇮🇳 India</strong> cities.<br><br>
+                No other country is allowed here!
+            </div>
+            <button class="alert-btn" onclick="closeAlert()">✅ OK, I Understand</button>
+        </div>
+    </div>
+
+    <!-- HOME PAGE -->
+    <div class="page" id="home-page">
+        <div class="card">
+
+            <div class="app-title">
+                <div class="title-emoji">🌤️</div>
+                <h1>Tabii Weather</h1>
+                <p class="subtitle">🇵🇰 Pakistan & 🇮🇳 India Live Weather</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="city-input" placeholder="🔍 Enter city name..." onkeydown="handleEnter(event)" />
+                <button onclick="getWeather()">Search 🔎</button>
+            </div>
+
+            <p id="error-msg" class="error-msg"></p>
+
+            <div class="section-label">🇵🇰 Pakistan Cities</div>
+            <div class="quick-cities" id="pk-cities">
+                <span onclick="quickSearch('Karachi')">🌊 Karachi</span>
+                <span onclick="quickSearch('Lahore')">🕌 Lahore</span>
+                <span onclick="quickSearch('Islamabad')">🏛️ Islamabad</span>
+                <span onclick="quickSearch('Rawalpindi')">🏙️ Rawalpindi</span>
+                <span onclick="quickSearch('Faisalabad')">🏭 Faisalabad</span>
+                <span onclick="quickSearch('Multan')">🌾 Multan</span>
+                <span onclick="quickSearch('Peshawar')">🏔️ Peshawar</span>
+                <span onclick="quickSearch('Quetta')">🍎 Quetta</span>
+                <span onclick="quickSearch('Hyderabad')">🌿 Hyderabad</span>
+                <span onclick="quickSearch('Sialkot')">⚽ Sialkot</span>
+                <span onclick="quickSearch('Gujranwala')">🏘️ Gujranwala</span>
+                <span onclick="quickSearch('Sukkur')">🌵 Sukkur</span>
+                <span onclick="quickSearch('Bahawalpur')">🏜️ Bahawalpur</span>
+                <span onclick="quickSearch('Sargodha')">🍊 Sargodha</span>
+                <span onclick="quickSearch('Abbottabad')">🌲 Abbottabad</span>
+                <span onclick="quickSearch('Gwadar')">⚓ Gwadar</span>
+                <span onclick="quickSearch('Larkana')">🌾 Larkana</span>
+                <span onclick="quickSearch('Mirpur')">🏞️ Mirpur</span>
+            </div>
+
+            <div class="section-label india"> 🇮🇳 India Cities</div>
+            <div class="quick-cities" id="in-cities">
+                <span onclick="quickSearch('Delhi')">🏛️ Delhi</span>
+                <span onclick="quickSearch('Mumbai')">🌆 Mumbai</span>
+                <span onclick="quickSearch('Bangalore')">💻 Bangalore</span>
+                <span onclick="quickSearch('Chennai')">🌊 Chennai</span>
+                <span onclick="quickSearch('Kolkata')">🌉 Kolkata</span>
+                <span onclick="quickSearch('Ahmedabad')">🏗️ Ahmedabad</span>
+                <span onclick="quickSearch('Pune')">🎓 Pune</span>
+                <span onclick="quickSearch('Jaipur')">🏰 Jaipur</span>
+                <span onclick="quickSearch('Lucknow')">🕌 Lucknow</span>
+                <span onclick="quickSearch('Surat')">💎 Surat</span>
+                <span onclick="quickSearch('Amritsar')">🙏 Amritsar</span>
+                <span onclick="quickSearch('Chandigarh')">🌳 Chandigarh</span>
+                <span onclick="quickSearch('Nagpur')">🍊 Nagpur</span>
+                <span onclick="quickSearch('Patna')">🌿 Patna</span>
+                <span onclick="quickSearch('Indore')">🏙️ Indore</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- RESULT PAGE -->
+    <div class="page hidden" id="result-page">
+        <div class="card result-card">
+
+            <button class="back-btn" onclick="goBack()">← Back</button>
+
+            <div class="result-header">
+                <div id="weather-emoji-big" class="weather-emoji-big"></div>
+                <div>
+                    <div id="city-display" class="city-display"></div>
+                    <div id="country-display" class="country-display"></div>
+                    <div id="date-display" class="date-display"></div>
+                </div>
+            </div>
+
+            <div id="temp-display" class="temp-display"></div>
+            <div id="condition-display" class="condition-display"></div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-icon">💧</div>
+                    <div id="humidity" class="stat-value"></div>
+                    <div class="stat-label">Humidity</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">💨</div>
+                    <div id="wind" class="stat-value"></div>
+                    <div class="stat-label">Wind</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">🌡️</div>
+                    <div id="feels" class="stat-value"></div>
+                    <div class="stat-label">Feels Like</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-icon">☁️</div>
+                    <div id="sky" class="stat-value"></div>
+                    <div class="stat-label">Sky</div>
+                </div>
+            </div>
+
+            <div id="tip-box" class="tip-box"></div>
+            <button class="refresh-btn" onclick="refreshPage()">🔄 Search Again</button>
+            <h1><b>🏃‍♀️✬</b></h1>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
